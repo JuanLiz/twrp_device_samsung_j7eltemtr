@@ -25,7 +25,7 @@ smartphone from Samsung released in 2015.
 
 ## Build
 
-Based on the TWRP `twrp-11` minimal manifest (TWRP 3.7.0_11-0). The kernel `Image` and the Samsung DTBH
+Based on the TWRP `twrp-11` minimal manifest (TWRP 3.7.0_11-1). The kernel `Image` and the Samsung DTBH
 blob (`dt.img`) in `prebuilt/` come from the
 [LineageOS 18.1 build](https://github.com/JuanLiz/android_device_samsung_j7eltemtr) for this device.
 

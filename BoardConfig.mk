@@ -58,6 +58,7 @@ TARGET_RECOVERY_PIXEL_FORMAT     := "ABGR_8888"
 RECOVERY_GRAPHICS_USE_LINELENGTH := true
 RECOVERY_SDCARD_ON_DATA          := true
 BOARD_HAS_NO_REAL_SDCARD         := true
+TW_DEVICE_VERSION                := 1
 TW_THEME                         := portrait_hdpi
 TW_BRIGHTNESS_PATH               := "/sys/devices/14800000.dsim/backlight/panel/brightness"
 TW_MAX_BRIGHTNESS                := 255
