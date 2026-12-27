@@ -1,0 +1,33 @@
+From 7818e31e6760e223a97c4b21caeff5bba1e9c352 Mon Sep 17 00:00:00 2001
+From: JuanLiz <47019693+JuanLiz@users.noreply.github.com>
+Date: Sun, 27 Dec 2026 11:25:14 -0500
+Subject: [PATCH] minuitwrp: save screenshots with the right colors on
+ ABGR_8888
+
+With RECOVERY_ABGR all colors and images are drawn with red and blue
+swapped to match the panel, but gr_save_screenshot() wrote that memory to
+the PNG as plain RGB, so screenshots came out with a yellow theme. Tell
+libpng the rows are BGR.
+---
+ minuitwrp/graphics_utils.cpp | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/minuitwrp/graphics_utils.cpp b/minuitwrp/graphics_utils.cpp
+index 03b333a..c732392 100644
+--- a/minuitwrp/graphics_utils.cpp
++++ b/minuitwrp/graphics_utils.cpp
+@@ -99,6 +99,11 @@ int gr_save_screenshot(const char *dest)
+     // To remove the alpha channel for PNG_COLOR_TYPE_RGB format,
+     png_set_filler(png_ptr, 0, PNG_FILLER_AFTER);
+ 
++#if defined(RECOVERY_ABGR)
++    // Everything is drawn with red and blue swapped, put them back in order
++    png_set_bgr(png_ptr);
++#endif
++
+     ptr = img_data;
+     stride_bytes = surface.stride*4;
+     for(y = 0; y < surface.height; ++y)
+-- 
+2.98.0
+

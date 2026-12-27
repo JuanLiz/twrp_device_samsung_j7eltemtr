@@ -29,17 +29,20 @@ Based on the TWRP `twrp-11` minimal manifest (TWRP 3.7.0_11-0). The kernel `Imag
 blob (`dt.img`) in `prebuilt/` come from the
 [LineageOS 18.1 build](https://github.com/JuanLiz/android_device_samsung_j7eltemtr) for this device.
 
-Two projects of the manifest are replaced: `system/core`, which carries LineageOS' legacy FunctionFS
-support for adbd (`patches/`), required by this kernel; and `system/tools/mkbootimg`, LineageOS' fork
-with the `--dt` option used by `mkbootimg.mk`.
+One project of the manifest is replaced: `system/tools/mkbootimg`, by LineageOS' fork with the `--dt`
+option used by `mkbootimg.mk`. The other platform changes are patches, applied by `patches/apply.sh`
+from the top of the tree after every `repo sync`:
+
+| Project | What |
+| :-- | :-- |
+| `system/core` | LineageOS' legacy FunctionFS support for adbd, required by this kernel |
+| `bootable/recovery` | screenshots with the right colors on `ABGR_8888` panels |
 
 `.repo/local_manifests/j7eltemtr.xml`:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
-  <remove-project name="android_system_core" />
-  <project path="system/core" name="JuanLiz/twrp_android_system_core" remote="github" revision="android-11" />
   <remove-project name="platform/system/tools/mkbootimg" />
   <project path="system/tools/mkbootimg" name="LineageOS/android_system_tools_mkbootimg" remote="github" revision="lineage-18.1" />
   <project path="device/samsung/j7eltemtr" name="JuanLiz/twrp_device_samsung_j7eltemtr" remote="github" revision="android-11" />
@@ -49,6 +52,7 @@ with the `--dt` option used by `mkbootimg.mk`.
 ```
 repo init -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-11
 repo sync
+device/samsung/j7eltemtr/patches/apply.sh
 . build/envsetup.sh
 lunch twrp_j7eltemtr-eng
 mka recoveryimage
